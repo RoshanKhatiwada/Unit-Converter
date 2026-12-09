@@ -58,7 +58,6 @@ function ui_format($value) {
 function ui_render_converter($category) {
     $cats = ui_categories(); $cat = $cats[$category];
     $original = __DIR__.'/includes/functions.php';
-    require_once is_file($original) ? $original : __DIR__.'/conversion-fallback.php';
     $units = ui_unit_keys($category, $cat[3]);
     $keys = array_keys($units);
     $from = isset($units[$cat[4]]) ? $cat[4] : $keys[0];

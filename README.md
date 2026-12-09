@@ -1,104 +1,77 @@
-# Unit Converter
+# Unit Studio — Measurement Converter
 
-## Project Overview
+A responsive PHP web application for converting measurements across six categories: length, mass, temperature, area, volume and speed. The redesigned interface includes 44 unit options, clear input controls, a dedicated result panel, unit swapping and a copy-result action.
 
-A PHP-based web application designed to convert measurements across six different categories. The application provides a simple and user-friendly interface for performing everyday unit conversions while demonstrating mathematical calculations, server-side programming and modular web development.
+## Live demo
 
-## Live Demo
+[Open Unit Studio](https://roshan-khatiwada.site.je/Conversion/)
 
-[Try the Unit Converter](https://roshan-khatiwada.site.je/Conversion/)
+The URL assumes the existing InfinityFree folder is `Conversion` (case-sensitive). PHP hosting is required for the conversion backend; GitHub Pages alone cannot execute it.
 
 ## Features
 
-- Area conversion
-- Mass conversion
-- Speed conversion
-- Temperature conversion
-- Length conversion
-- Volume conversion
-- Dedicated interface for each conversion category.
-- Simple and user-friendly navigation.
-- Server-side mathematical calculations.
+- Six conversion categories, covering metric and imperial units
+- Responsive category cards and consistent navigation
+- Server-side PHP calculations and input validation
+- Decimal input, read-only result display and up to 12 significant digits
+- Swap units, copy result and reset controls
+- Escaped output and friendly validation messages
+- No database, account or external frontend library required
 
-## Technologies Used
+## Technologies
 
-- HTML5
-- CSS3
-- PHP
-- Git and GitHub
-- InfinityFree Hosting
+HTML5, CSS3, vanilla JavaScript, PHP, Git and GitHub. The application is designed for PHP-enabled hosting such as InfinityFree.
 
-## Project Structure
+## Local setup
 
-| File/Folder | Description |
-|---|---|
-| index.php | Main application page |
-| area.php | Area conversion |
-| mass.php | Mass conversion |
-| speed.php | Speed conversion |
-| temperature.php | Temperature conversion |
-| length.php | Length conversion |
-| volume.php | Volume conversion |
-| styles.css | Application styling |
-| includes/ | Supporting application files |
+Clone the repository and open its folder in VS Code:
 
-## How It Works
+```bash
+git clone https://github.com/RoshanKhatiwada/Unit-Converter.git
+cd Unit-Converter
+php -S localhost:8000
+```
 
-1. Select a conversion category.
-2. Enter the numerical value to convert.
-3. Select the source and destination measurement units.
-4. Submit the conversion request.
-5. View the calculated result.
+Open `http://localhost:8000` and choose a category. Press Control+C to stop the server. PHP 8+ is recommended.
 
-## Installation and Local Setup
+## Project structure
 
-### Prerequisites
+```text
+index.php                 Main menu
+length.php                Length converter
+mass.php                  Mass converter
+temperature.php           Temperature converter
+area.php                  Area converter
+volume.php                Volume converter
+speed.php                 Speed converter
+converter-ui.php          Shared UI and validation
+conversion-fallback.php   Standalone conversion engine, used only if original is absent
+styles.css                Responsive styles
+script.js                 Swap and copy interactions
+includes/functions.php    Original conversion engine (included)
+```
 
-- PHP
-- Git
-- Web browser
+The original project uses `includes/functions.php`, which is included unchanged in this package. The new UI prioritises the original conversion functions when present; otherwise it uses the included fallback. The fallback implements the same categories and options, with British imperial liquid measures (imperial fluid ounces, cups, etc.). US and Australian cooking measures are not interchangeable with these units. The fallback uses independently specified conversion factors, which may differ slightly in precision from the original.
 
-### Setup Instructions
+## How it works
 
-1. Clone the repository:
+1. Choose a measurement category and enter a number.
+2. Select the source and destination units.
+3. Submit the form. PHP validates the numeric value and unit identifiers and calls the relevant conversion function.
+4. Review the formatted result. Swap the units, reset the form or copy the numeric result.
 
-       git clone https://github.com/RoshanKhatiwada/Unit-Converter.git
+## Deployment
 
-2. Navigate to the project directory:
+Upload the PHP pages, shared UI, fallback engine, stylesheet and JavaScript into the same InfinityFree directory. Upload the included `includes/functions.php` file in its directory. Do not upload the `.git` directory. Verify the exact case of the hosting folder and test each category.
 
-       cd Unit-Converter
+## Testing
 
-3. Start the PHP development server:
+The original conversion engine passed numeric-result and round-trip checks across all 392 ordered unit pairs using a sample input of 1.25, and one rendered POST submission per category. These checks are not an exhaustive accuracy certification.
 
-       php -S localhost:8000
+## Limitations
 
-4. Open http://localhost:8000 in your browser.
-
-5. Select a conversion category and start converting measurements.
-
-## Skills Demonstrated
-
-- PHP development
-- Mathematical calculations and programming logic
-- Form handling
-- Server-side processing
-- Modular code organisation
-- Frontend development
-- Version control
-- Web application deployment
-
-## Future Improvements
-
-- Add additional measurement categories.
-- Implement real-time conversions using JavaScript.
-- Improve input validation and error handling.
-- Enhance mobile responsiveness.
-- Add conversion history.
-- Introduce dark mode.
+Results use floating-point arithmetic and may be rounded. This is a general-purpose educational tool, not a certified instrument or a replacement for professional calculations. The application does not enforce physical bounds on every measurement (e.g., absolute zero).
 
 ## Author
 
-**Roshan Khatiwada**
-
-[GitHub Profile](https://github.com/RoshanKhatiwada)
-.
+[Roshan Khatiwada](https://github.com/RoshanKhatiwada)
